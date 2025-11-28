@@ -1,0 +1,24 @@
+version: "3.1"
+services:
+  website:
+    image: php:apache
+    container_name: website
+    depends_on:
+      - simple_api
+    volumes:
+      - /home/clement/student-list/web:/var/www/html
+    ports:
+      - 80:80
+    environment:
+      - username=toto
+      - password=python
+      - host=simple_api
+      - API=api
+      - API_port=5000
+  simple_api:
+    image: simple_api:latest
+    container_name: simple_api
+    volumes:
+      - /home/clement/student-list:/data
+    ports:
+      - 5000:5000
